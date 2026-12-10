@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= title %></title>
+        <link rel="stylesheet" href="../public/css/style.css">
+    </head>
+
+    <body>
+        <%- include("partials/header", { active: page }) %>
+
+        <main class="container">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">GESTION DU PORT</p>
+                    <h1>Les réservations</h1>
+                    <p class="muted">Gérez les séjours des plaisanciers.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Nouvelle réservation</h2>
+                        <p class="muted">Le catway doit déjà exister.</p>
+                    </div>
+                </div>
+                <form id="reservation-form" class="form-grid">
+                    <div>
+                        <label for="reservation-catway">Numéro du catway</label>
+                        <select id="reservation-catway" required><option value="">Sélectionner un catway</option></select>
+                    </div>
+                    <div>
+                        <label for="clientName">Nom du client</label>
+                        <input id="clientName" required>
+                    </div>
+                    <div>
+                        <label for="boatName">Nom du bateau</label>
+                        <input id="boatName" required>
+                    </div>
+                    <div>
+                        <label for="startDate">Date de début</label>
+                        <input id="startDate" type="date" required>
+                    </div>
+                    <div>
+                        <label for="endDate">Date de fin</label>
+                        <input id="endDate" type="date" required>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" type="submit">Créer la réservation</button>
+                    </div>
+                </form>
+                <p id="reservation-message" class="form-message" aria-live="polite"></p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Toutes les réservations</h2>
+                    <button class="btn btn-outline btn-small" id="refresh-reservations">Actualiser</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Catway</th>
+                                <th>Client</th>
+                                <th>Bateau</th>
+                                <th>Début</th>
+                                <th>Fin</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-table">
+                            <tr><td colspan="6" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <script src="../public/js/app.js"></script>
+        <script src="../public/js/reservations.js"></script>
+    </body>
+</html>
