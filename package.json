@@ -1,8 +1,25 @@
+
 {
+  "name": "port-russell-api",
+  "version": "1.0.0",
+  "description": "Application de gestion des catways et reservations du Port de Plaisance de Russell",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "create-user": "node scripts/create-user.js"
+  },
   "dependencies": {
-    "node": "^27.0.0-alpha.0.3.0"
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.9.5",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
   }
-   "scripts": {
-  "start": "node server.js",
-  "dev": "nodemon server.js"}
 }
