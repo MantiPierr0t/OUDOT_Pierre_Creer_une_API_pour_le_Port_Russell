@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="../public/css/style.css">
+  </head>
+  <body>
+    <%- include("partials/header", { active: page }) %>
+    
+    <main class="container">
+      <section class="page-heading">
+        <div><p class="eyebrow">VOTRE ESPACE</p>
+          <h1>Tableau de bord</h1>
+          <p class="muted">Vue d'ensemble de l'activité de la capitainerie.</p>
+        </div>
+        <div class="date-card">
+          <span>Aujourd'hui</span>
+          <strong id="today"><%= today %></strong>
+        </div>
+      </section>
+      <section class="welcome-card">
+        <div>
+          <p class="eyebrow">SESSION ACTIVE</p>
+          <h2>Bonjour <span id="username"><%= user.username %></span> 👋</h2>
+          <p id="user-email" class="muted"><%= user.email %></p>
+        </div>
+        <div class="welcome-icon">⚓</div>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Catways enregistrés</span>
+          <strong id="catway-count">—</strong>
+          <small>Passerelles du port</small>
+        </article>
+        <article class="stat-card">
+          <span>Réservations en cours</span>
+          <strong id="reservation-count">—</strong>
+          <small>À la date du jour</small>
+        </article>
+        <article class="stat-card">
+          <span>Utilisateurs</span>
+          <strong id="user-count">—</strong>
+          <small>Comptes capitainerie</small>
+        </article>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Réservations en cours</h2><p class="muted">Séjours dont la date du jour est comprise entre le début et la fin.</p></div><a class="text-link" href="/reservations.html">Voir tout →</a></div>
+        <div class="table-wrap"><table><thead><tr><th>Catway</th><th>Client</th><th>Bateau</th><th>Début</th><th>Fin</th></tr></thead><tbody id="current-reservations"><tr><td colspan="5" class="empty">Chargement…</td></tr></tbody></table></div>
+      </section>
+    </main>
+    <script src="../public/js/app.js"></script>
+    <script src="../public/js/dashboard.js"></script>
+</body>
+</html>

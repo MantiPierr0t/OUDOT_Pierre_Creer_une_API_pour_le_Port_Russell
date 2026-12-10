@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestion des catways et réservations du Port de Plaisance Russell.">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="../public/css/style.css">
+</head>
+<body class="login-page">
+  <header class="site-header">
+    <a class="brand" href="/">⚓ Port <span>Russell</span></a>
+    <a class="header-link" href="/api-docs" target="_blank" rel="noopener">Documentation API</a>
+  </header>
+
+  <main class="login-layout">
+    <section class="intro">
+      <p class="eyebrow">CAPITAINERIE • PORT DE PLAISANCE</p>
+      <h1>Bienvenue au<br><span>Port de Russell</span></h1>
+      <p>Une plateforme simple pour suivre les catways, gérer les réservations et accompagner les plaisanciers tout au long de leur escale.</p>
+      <div class="intro-note">⚓ Une gestion claire, au rythme du port.</div>
+    </section>
+    <section class="login-card">
+      <p class="eyebrow">ESPACE SÉCURISÉ</p>
+      <h2>Connexion</h2>
+      <p class="muted">Connectez-vous à votre espace capitainerie.</p>
+      <form id="login-form">
+        <label for="email">Adresse email</label>
+        <input id="email" name="email" type="email" placeholder="nom@exemple.fr" required>
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" placeholder="Votre mot de passe" required>
+        <button class="btn btn-primary full" type="submit">Se connecter</button>
+        <p id="login-message" class="form-message" aria-live="polite"></p>
+      </form>
+      <p class="small">Besoin d'un compte ? Contactez le gestionnaire du port.</p>
+    </section>
+  </main>
+
+  <footer class="footer">©<span id="year"><%= year %></span> Port de Plaisance Russell</footer>
+  <script src="../public/js/app.js"></script>
+  <script src="../public/js/login.js"></script>
+</body>
+</html>

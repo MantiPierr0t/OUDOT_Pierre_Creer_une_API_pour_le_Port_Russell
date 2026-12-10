@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= title %></title>
+        <link rel="stylesheet" href="../public/css/style.css">
+    </head>
+
+    <body>
+        <%- include("partials/header", { active: page }) %>
+
+        <main class="container">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+                    <h1>Les utilisateurs</h1>
+                    <p class="muted">Gérez les comptes de la capitainerie.</p>
+                </div>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Créer un utilisateur</h2>
+                        <p class="muted">Le mot de passe doit contenir au moins 8 caractères.</p>
+                    </div>
+                </div>
+                <form id="user-form" class="form-grid">
+                    <div>
+                        <label for="username">Nom d'utilisateur</label>
+                        <input id="username" required minlength="2">
+                    </div>
+                    <div>
+                        <label for="user-email">Adresse email</label>
+                        <input id="user-email" type="email" required>
+                    </div>
+                    <div>
+                        <label for="user-password">Mot de passe</label>
+                        <input id="user-password" type="password" minlength="8" required>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" type="submit">Créer le compte</button>
+                    </div>
+                </form>
+                <p id="user-message" class="form-message" aria-live="polite"></p>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Comptes existants</h2>
+                    <button class="btn btn-outline btn-small" id="refresh-users">Actualiser</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table">
+                            <tr><td colspan="3" class="empty">Chargement…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <script src="../public/js/app.js"></script>
+        <script src="../public/js/users.js"></script>
+    </body>
+</html>

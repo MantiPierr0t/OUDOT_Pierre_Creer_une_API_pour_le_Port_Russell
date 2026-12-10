@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= title %></title>
+        <link rel="stylesheet" href="../public/css/style.css">
+    </head>
+    
+    <body>
+        <%- include("partials/header", { active: page }) %>
+
+        <main class="container">
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">GESTION DU PORT</p>
+                    <h1>Les catways</h1>
+                    <p class="muted">Consultez et gérez les passerelles d'amarrage.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Ajouter un catway</h2>
+                        <p class="muted">Le numéro doit être unique. Le type est « long » ou « short ».</p>
+                    </div>
+                </div>
+                <form id="catway-form" class="form-grid">
+                    <div>
+                        <label for="catwayNumber">Numéro</label>
+                        <input id="catwayNumber" type="number" min="1" required>
+                    </div>
+                    <div>
+                        <label for="catwayType">Type</label>
+                        <select id="catwayType">
+                            <option value="long">Long</option>
+                            <option value="short">Short</option>
+                        </select>
+                    </div>
+                    <div class="wide">
+                        <label for="catwayState">État / description</label>
+                        <input id="catwayState" required placeholder="Ex. Bon état">
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" type="submit">Ajouter le catway</button>
+                    </div>
+                </form>
+                <p id="catway-message" class="form-message" aria-live="polite"></p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <h2>Liste des catways</h2>
+                    <button class="btn btn-outline btn-small" id="refresh-catways">Actualiser</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Numéro</th>
+                                <th>Type</th>
+                                <th>État</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="catways-table">
+                            <tr>
+                                <td colspan="4" class="empty">Chargement…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <script src="../public/js/app.js"></script>
+        <script src="../public/js/catways.js"></script>
+    </body>
+</html>

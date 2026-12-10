@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="brand" href="/public/dashboard.html">⚓ Port <span>Russell</span></a>
+  <nav class="top-nav">
+    <% for (const [key, label] of Object.entries({dashboard: "Tableau de bord", catways: "Catways", reservations: "Réservations", users: "Utilisateurs"})) { %>
+      <a href="/public/<%= key %>.html"<% if (active === key) { %> class="active" aria-current="page"<% } %>><%= label %></a>
+    <% } %>
+    <a href="/public/api-docs.html" target="_blank" rel="noopener">API</a>
+    <button id="logout" class="btn btn-outline btn-small">Déconnexion</button>
+  </nav>
+</header>
